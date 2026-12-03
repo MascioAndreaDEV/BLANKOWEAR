@@ -23,12 +23,27 @@ router.get('/:id', (req, res) => {
 
 //STORE
 
+router.post('/createPost', (req, res) => {
+    const body = req.body;
+    console.log(body);
+    res.send('creazione nuovo prodotto sportswear')
+})
 
 
 //UPDATE
 
-//DESTROY
+router.patch('/:id', (req, res) => {
+    const id = req.params.id
 
+    res.send(`modifica del prodotto SportsWear con id n ${id}`)
+})
+
+//DESTROY
+router.delete('/:id', (req, res) => {
+    const id = req.params.id;
+
+    res.send(`eliminzioe prodotto SportsWear con id ${id}`)
+})
 
 
 
