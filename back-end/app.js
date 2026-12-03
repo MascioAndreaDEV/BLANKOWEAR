@@ -1,5 +1,5 @@
 import express from 'express'
-
+import wearRouter from './Routes/wearRouter.js'
 //Setup
 const app = express()
 
@@ -13,6 +13,8 @@ const port = process.env.APP_POR || 3000
 app.get('/', (req, res) => {
 res.send('BLANKO Wear HomePage')
 });
+
+app.use('/SportsWear', wearRouter )
 
 
 //LISTEN
