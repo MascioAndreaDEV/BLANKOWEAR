@@ -11,3 +11,46 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+// Prodotto sportswear
+model Wear {
+  id          Int     @id @default(autoincrement())
+  name        String
+  slug        String  @unique
+  sku         String  @unique
+  description String? @db.Text
+
+  // Prezzo base
+  price Decimal @db.Decimal(10, 2)
+
+  // Variante semplice e disponibilità
+  size  String
+  color String
+  stock Int    @default(0)
+
+  // Flag di stato
+  isActive Boolean @default(false)
+
+  // Relazione con Category
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  // Timestamp automatici
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+// modello category
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  // Relazione 1-a-molti con Wear
+  wears Wear[]
+
+  // Timestamp automatici
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
