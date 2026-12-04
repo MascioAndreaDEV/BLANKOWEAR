@@ -7,7 +7,7 @@ const router = express.Router()
 
 // WEAR INDEX (READ)
 
-router.get('/', () => {
+router.get('/', (req, res) => {
     res.send('lista completa SportsWear')
 })
 
