@@ -14,6 +14,14 @@ const sportswearCategories = [
 ]
 
 async function main() {
+
+
+    //clear previous data
+
+await prisma.wear.deleteMany()
+await prisma.category.deleteMany()
+
+
     // creazione di 5 categorie univoche coerenti con SportsWear tramite faker
     const categoriesData = faker.helpers
         .arrayElements(sportswearCategories, 5)
@@ -21,7 +29,6 @@ async function main() {
             name,
         }))
 
-    console.log(categoriesData)
 
     await prisma.category.createMany({
         data: categoriesData,
@@ -29,6 +36,27 @@ async function main() {
 
     const categories = await prisma.category.findMany()
     console.log('Categorie nel DB:', categories)
+
+    //Crezione di più prodotti (10)
+    const sportsWearproducts = [];
+    for (let index= 0; index < 10; index++) {
+        sportsWearproducts.push({
+            name: faker.lorem.words({min:1, max: 4}),
+            slug: `${faker.string.numeric(5)}${index}`,
+            sku: `${faker.string.numeric(5)}${index}`,
+            description : faker.lorem.paragraphs({min:1, max:3}),
+            price: faker.commerce.price({ min: 20, max: 150, dec: 2 }),
+            size: faker.helpers.arrayElement(['XS', 'S', 'M', 'L', 'XL']),
+            color: faker.color.human(),
+            isActive: faker.datatype.boolean(),
+            categoryId: faker.helpers.arrayElement(categories).id
+        })
+ }
+ 
+ //insert
+ await prisma.wear.createMany({
+    data: sportsWearproducts
+ })
 }
 
 main()
